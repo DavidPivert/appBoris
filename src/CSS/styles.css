@@ -1,0 +1,82 @@
+:root{
+  --bg:#0f172a;        /* slate-900 */
+  --panel:#111827;     /* gray-900 */
+  --muted:#94a3b8;     /* slate-400 */
+  --text:#e5e7eb;      /* gray-200 */
+  --accent:#22d3ee;    /* cyan-400 */
+  --danger:#ef4444;    /* red-500 */
+  --bubble:#111827;
+  --bubble-me:#0b1324;
+  --border:#1f2937;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+}
+
+.app{
+  display:grid; grid-template-columns:320px 1fr; gap:0; height:100vh;
+}
+
+.sidebar{
+  background:var(--panel); border-right:1px solid var(--border);
+  padding:20px; overflow:auto;
+}
+.sidebar h1{font-size:20px; margin:0 0 12px}
+.field{margin:14px 0}
+.field label{display:block; font-weight:600; margin-bottom:6px}
+.field input[type=text], .field textarea, .field select{
+  width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:10px;
+  background:#0b1222; color:var(--text); outline:none;
+}
+.inline{display:flex; gap:8px; align-items:center}
+.inline select{flex:1}
+.sidebar button, .importBtn{
+  background:#0b1222; border:1px solid var(--border); color:var(--text);
+  padding:8px 12px; border-radius:10px; cursor:pointer;
+}
+.sidebar button:hover, .importBtn:hover{border-color:#2b3649}
+.danger{border-color:transparent; background:#1b0d0d}
+.danger:hover{background:#2a0f0f}
+.muted{color:var(--muted); display:block; margin-top:6px}
+.hint{color:var(--muted); font-size:12px; margin-top:18px}
+.importBtn{display:inline-block}
+
+.chat{display:flex; flex-direction:column; height:100vh;}
+.messages{
+  flex:1; overflow:auto; padding:24px; scroll-behavior:smooth;
+}
+.msg{
+  display:grid; grid-template-columns:40px 1fr; gap:12px; margin-bottom:18px; align-items:flex-start;
+}
+.msg .avatar{
+  width:40px; height:40px; border-radius:50%;
+  background:#0b1222; border:1px solid var(--border);
+}
+.msg.me .avatar{background:#0b1324}
+.msg.assistant .avatar{background:#111c33}
+.msg .bubble{
+  background:var(--bubble); border:1px solid var(--border); border-radius:12px; padding:12px 14px; white-space:pre-wrap; word-wrap:break-word;
+}
+.msg.me .bubble{background:var(--bubble-me)}
+.msg .bubble code{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; background:#0a1020; padding:2px 6px; border-radius:6px}
+.msg .bubble pre{background:#0a1020; padding:10px; border-radius:10px; overflow:auto}
+
+.composer{
+  display:flex; gap:12px; padding:16px; border-top:1px solid var(--border); background:rgba(0,0,0,0.2);
+}
+.composer textarea{
+  flex:1; resize:none; max-height:200px; padding:12px 14px;
+  border-radius:12px; background:#0b1222; color:var(--text); border:1px solid var(--border); outline:none;
+}
+.composer__buttons{display:flex; gap:8px}
+.composer button{
+  padding:10px 14px; border-radius:12px; border:1px solid var(--border);
+  background:#0b1222; color:var(--text); cursor:pointer;
+}
+.composer button:disabled{opacity:.6; cursor:not-allowed}
+.composer button#sendBtn{border-color:#1b3b47}
+.composer button#sendBtn:hover{border-color:#27515f}

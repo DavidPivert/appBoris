@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chat Local · Ollama</title>
+  <link rel="stylesheet" href="./CSS/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1>Chat Local</h1>
+
+      <div class="field">
+        <label for="baseUrl">Serveur Ollama</label>
+        <input id="baseUrl" type="text" value="http://localhost:11434" />
+      </div>
+
+      <div class="field">
+        <label for="modelSelect">Modèle</label>
+        <div class="inline">
+          <select id="modelSelect" aria-label="Modèle"></select>
+          <button id="refreshModels" title="Rafraîchir la liste">↻</button>
+        </div>
+        <small id="modelInfo" class="muted"></small>
+      </div>
+
+      <div class="field">
+        <label for="temperature">Température: <span id="tempVal">0.7</span></label>
+        <input id="temperature" type="range" min="0" max="2" step="0.1" value="0.7" />
+      </div>
+
+      <div class="field">
+        <label for="systemPrompt">System prompt (optionnel)</label>
+        <textarea id="systemPrompt" rows="4" placeholder="Tu es un assistant local, concis et utile."></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="clearChat" class="danger">🗑️ Réinitialiser</button>
+        <button id="exportChat">⤓ Export JSON</button>
+        <label class="importBtn">⤒ Import JSON
+          <input id="importChat" type="file" accept="application/json" hidden />
+        </label>
+      </div>
+
+      <p class="hint">Astuce : <kbd>Entrée</kbd> envoie — <kbd>Shift</kbd>+<kbd>Entrée</kbd> fait un retour à la ligne.</p>
+    </aside>
+
+    <main class="chat">
+      <div id="messages" class="messages"></div>
+
+      <form id="composer" class="composer">
+        <textarea id="userInput" rows="1" placeholder="Écris un message…"></textarea>
+        <div class="composer__buttons">
+          <button type="submit" id="sendBtn">Envoyer</button>
+          <button type="button" id="stopBtn" disabled>⛔ Stop</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <template id="msgTpl">
+    <div class="msg">
+      <div class="avatar"></div>
+      <div class="bubble"></div>
+    </div>
+  </template>
+
+  <script src="./JS/Main.JS"></script>
+</body>
+</html>
